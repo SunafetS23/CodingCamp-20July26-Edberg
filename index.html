@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses & Budget Visualiser</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="light">
+    <!-- Header Component -->
+    <header class="app-header">
+        <h1>Expenses & Budget Visualiser</h1>
+        <button id="theme-toggle" aria-label="Toggle dark and light theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+        <!-- Budget Panel Component -->
+        <section class="budget-panel">
+            <div class="budget-input-group">
+                <label for="budget-input">Monthly Budget:</label>
+                <input 
+                    type="number" 
+                    id="budget-input" 
+                    name="budget-input"
+                    min="0" 
+                    step="0.01" 
+                    placeholder="0.00"
+                    aria-label="Enter monthly budget amount">
+                <button id="budget-set-btn" type="button">Set Budget</button>
+            </div>
+            <div class="budget-display">
+                <div class="budget-stat">
+                    <span class="stat-label">Budget:</span>
+                    <span id="budget-amount" class="stat-value" aria-live="polite">$0.00</span>
+                </div>
+                <div class="budget-stat">
+                    <span class="stat-label">Spent:</span>
+                    <span id="spent-amount" class="stat-value" aria-live="polite">$0.00</span>
+                </div>
+                <div class="budget-stat">
+                    <span class="stat-label">Remaining:</span>
+                    <span id="remaining-amount" class="stat-value" aria-live="polite">$0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expense Form Component -->
+        <section class="expense-form">
+            <h2>Add Expense</h2>
+            <form id="add-expense-form" novalidate>
+                <div class="form-group">
+                    <label for="expense-description">Description:</label>
+                    <input 
+                        type="text" 
+                        id="expense-description" 
+                        name="expense-description"
+                        required 
+                        maxlength="200"
+                        placeholder="e.g., Grocery shopping"
+                        aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="expense-amount">Amount:</label>
+                    <input 
+                        type="number" 
+                        id="expense-amount" 
+                        name="expense-amount"
+                        required 
+                        min="0.01" 
+                        step="0.01" 
+                        placeholder="0.00"
+                        aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="expense-category">Category:</label>
+                    <select id="expense-category" name="expense-category" required aria-required="true">
+                        <option value="">-- Select Category --</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expense-date">Date:</label>
+                    <input 
+                        type="date" 
+                        id="expense-date" 
+                        name="expense-date"
+                        required
+                        aria-required="true">
+                </div>
+                <button type="submit" class="btn-primary">Add Expense</button>
+                <div id="form-error" class="error-message" role="alert" style="display: none;"></div>
+            </form>
+        </section>
+
+        <!-- Visualization Component -->
+        <section class="visualization-panel">
+            <h2>Spending Breakdown</h2>
+            <div class="chart-container">
+                <canvas id="spending-chart" role="img" aria-label="Pie chart showing spending breakdown by category"></canvas>
+            </div>
+            <div id="empty-chart-message" class="empty-state" style="display: none;">
+                No expenses to display. Add an expense to see your spending breakdown.
+            </div>
+        </section>
+
+        <!-- Monthly Summary Component -->
+        <section class="summary-panel">
+            <h2>Monthly Summary</h2>
+            <div class="summary-stats">
+                <div class="summary-stat">
+                    <span class="stat-label">Total Expenses:</span>
+                    <span id="summary-total" class="stat-value" aria-live="polite">$0.00</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="stat-label">Expense Count:</span>
+                    <span id="summary-count" class="stat-value" aria-live="polite">0</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="stat-label">Top Category:</span>
+                    <span id="summary-top-category" class="stat-value" aria-live="polite">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expense List Component -->
+        <section class="expense-list-panel">
+            <h2>Expense History</h2>
+            <div id="expense-list" class="expense-list" role="list">
+                <!-- Expense items will be inserted here dynamically -->
+            </div>
+            <div id="empty-list-message" class="empty-state" style="display: block;">
+                No expenses recorded. Start by adding your first expense above.
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>All data is stored locally in your browser</p>
+    </footer>
+
+    <!-- External Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <!-- Application Script -->
+    <script src="js/app.js" defer></script>
+</body>
+</html>
